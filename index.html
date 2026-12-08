@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Werkora">
 <meta property="og:url" content="https://werkora.ch/">
 <meta property="og:title" content="Werkora · ERP für Schweizer Handwerksbetriebe">
-<meta property="og:description" content="Voller Einsatz vor Ort. KI-gestütztes Management im Hintergrund: Rapport per Sprache, Arbeitszeit nach ArG, Offerte bis QR-Rechnung.">
+<meta property="og:description" content="Die Software, die Schweizer Handwerksbetrieben die Büroarbeit abnimmt: Rapport per Sprache, Arbeitszeit nach ArG, Offerte bis QR-Rechnung.">
 <meta property="og:image" content="https://werkora.ch/assets/og-werkora.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,6 +21,7 @@
 <script src="./support.js"></script>
 <script src="./cookie-hinweis.js" defer></script>
 <script src="./chat-demos.js" defer></script>
+<script src="./startseite.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -95,8 +96,83 @@
     .wk-stats > div:last-child { border-bottom: none; }
     .wk-watermark { width: 460px !important; height: 460px !important; right: -130px !important; top: -30px !important; opacity: 0.06 !important; }
   }
+  /* ---------- Startseite: Hero ---------- */
+  .wk-hero { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,0.88fr); gap: 72px; align-items: center; }
+  .wk-phone { max-width: 372px; margin: 0 auto; padding: 9px; border-radius: 34px; background: #12161D; box-shadow: 0 40px 80px rgba(16,20,28,0.22), 0 0 0 1px rgba(16,20,28,0.06); }
+  .wk-checks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .wk-checks li { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 500; color: #1B2028; }
+  .wk-checks svg { flex: none; color: #15803D; }
+  @media (max-width: 900px) {
+    .wk-hero { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ---------- Startseite: 3 Schritte ---------- */
+  .wk-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 44px; margin-top: 56px; }
+  .wk-step { position: relative; background: #FFFFFF; border: 1px solid #E4E7EB; border-radius: 20px; padding: 30px 28px; }
+  .wk-step + .wk-step::before { content: ''; position: absolute; left: -36px; top: 52px; width: 28px; height: 2px; background: #E9A227; }
+  .wk-step + .wk-step::after { content: ''; position: absolute; left: -14px; top: 48px; border: 5px solid transparent; border-left: 7px solid #E9A227; }
+  .wk-step-ic { width: 52px; height: 52px; border-radius: 16px; background: #FDF3DF; color: #A9711A; display: flex; align-items: center; justify-content: center; }
+  .wk-step-ic svg { display: block; }
+  .wk-step-n { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A929E; margin-top: 22px; }
+  .wk-step-t { margin-top: 6px; font-size: 20px; font-weight: 600; color: #12161D; }
+  .wk-step-s { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #5A6270; }
+  @media (max-width: 860px) {
+    .wk-steps { grid-template-columns: 1fr; gap: 28px; }
+    .wk-step + .wk-step::before { left: 50px; top: -22px; width: 2px; height: 16px; }
+    .wk-step + .wk-step::after { left: 46px; top: -10px; border: 5px solid transparent; border-top: 7px solid #E9A227; }
+  }
+
+  /* ---------- Startseite: KI-Tabs ---------- */
+  .wk-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
+  .wk-tab { font: inherit; font-size: 15px; font-weight: 500; color: #C6CCD5; background: transparent; border: 1px solid #333C48; border-radius: 999px; padding: 11px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .wk-tab:hover { color: #FFFFFF; border-color: #5A6270; }
+  .wk-tab:focus-visible { outline: 2px solid #E9A227; outline-offset: 2px; }
+  .wk-tab.wk-tab-on { background: #E9A227; border-color: #E9A227; color: #12161D; font-weight: 600; }
+  .wk-tab-neu { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 999px; padding: 3px 7px; background: #E9A227; color: #12161D; }
+  .wk-tab.wk-tab-on .wk-tab-neu { background: #12161D; color: #E9A227; }
+  .wk-panel { display: none; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 64px; align-items: center; margin-top: 48px; }
+  .wk-panel.wk-tab-on { display: grid; animation: wkUp 450ms cubic-bezier(0.16,1,0.3,1) both; }
+  .wk-pts { display: flex; flex-direction: column; gap: 14px; margin: 30px 0 0; padding: 0; list-style: none; }
+  .wk-pts li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.55; color: #D5DAE1; }
+  .wk-pts svg { flex: none; margin-top: 3px; color: #E9A227; }
+  .wk-auto { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; margin-top: 64px; background: #2A323D; border: 1px solid #2A323D; border-radius: 18px; overflow: hidden; }
+  .wk-auto > div { background: #161B23; padding: 22px 24px; }
+  .wk-auto-k { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E9A227; }
+  .wk-auto-t { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: #FFFFFF; }
+  @media (max-width: 900px) {
+    .wk-panel { grid-template-columns: 1fr; gap: 36px; }
+    .wk-auto { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .wk-tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
+    .wk-tabs::-webkit-scrollbar { display: none; }
+    .wk-tab { flex: none; }
+  }
+
+  /* ---------- Startseite: Module ---------- */
+  .wk-mods { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 52px; }
+  .wk-mod { display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #E4E7EB; border-radius: 16px; padding: 22px; color: #1B2028; }
+  .wk-mod:hover { border-color: #C9CED6; color: #1B2028; }
+  .wk-mod-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .wk-mod-ic svg { display: block; }
+  .wk-mod-t { font-size: 16px; font-weight: 600; color: #12161D; }
+  .wk-mod-s { margin-top: 4px; font-size: 14px; line-height: 1.5; color: #5A6270; }
+  @media (max-width: 1020px) { .wk-mods { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 520px) {
+    .wk-mods { gap: 10px; }
+    .wk-mod { padding: 16px; gap: 10px; }
+    .wk-mod-s { display: none; }
+  }
+
+  /* ---------- Startseite: Vertrauen ---------- */
+  .wk-trust { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 40px; }
+  .wk-trust-ic { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .wk-trust-t { margin-top: 18px; font-size: 18px; font-weight: 600; color: #12161D; }
+  .wk-trust-s { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: #5A6270; }
+  @media (max-width: 860px) { .wk-trust { grid-template-columns: 1fr; gap: 30px; } }
 </style>
 </helmet>
+
 
 <div style="min-height:100vh;background:#FFFFFF;overflow-x:clip">
 
@@ -128,694 +204,447 @@
     </div>
   </header>
 
-  <section data-screen-label="Hero" style="position:relative;border-bottom:1px solid #E4E7EB;overflow:hidden">
-    <div class="wk-watermark" aria-hidden="true" style="position:absolute;right:-170px;top:-80px;width:960px;height:960px;opacity:0.05;pointer-events:none">
-      <svg viewBox="0 0 100 100" aria-hidden="true" style="width:100%;height:100%;display:block">
-      <path d="M 38.5 12.6 A 40 40 0 1 0 61.5 12.6" fill="none" stroke="#1B2028" stroke-width="7.5" stroke-linecap="butt" />
-      <rect x="48.4" y="2" width="3.2" height="8.5" fill="#1B2028" />
-      <g style="transform-box:view-box;transform-origin:50px 50px;animation:wkSpin 96s linear infinite">
-        <polygon points="46.4,52.5 53.6,52.5 50.4,30 49.6,30" fill="#E9A227" />
-      </g>
-      <g style="transform-box:view-box;transform-origin:50px 50px;animation:wkSpin 8s linear infinite">
-        <polygon points="47,53 53,53 50.4,17.5 49.6,17.5" fill="#1B2028" />
-        <polygon points="47.6,49 52.4,49 51.6,64 48.4,64" fill="#1B2028" />
-      </g>
-      <circle cx="50" cy="50" r="4.6" fill="#1B2028" />
-      <circle cx="50" cy="50" r="2" fill="#FFFFFF" />
-    </svg>
-    </div>
-
-    <div class="wk-pad wk-tight" style="position:relative;max-width:1280px;margin:0 auto;padding:120px 40px 108px">
+  <section data-screen-label="Hero" style="position:relative;border-bottom:1px solid #E4E7EB;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F2 100%)">
+    <div class="wk-pad wk-tight wk-hero" style="max-width:1280px;margin:0 auto;padding:96px 40px 104px">
       <div style="animation:wkUp 700ms cubic-bezier(0.16,1,0.3,1) both">
-        <a href="#mail-agent" style="display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 30px;padding:5px 16px 5px 5px;border:1px solid #EFDCB8;border-radius:999px;background:#FEFAF2;font-size:13.5px;line-height:1.35;color:#3A4453" style-hover="border-color:#E9A227">
-          <span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#1B2028;background:#E9A227;border-radius:999px;padding:4px 10px">Neu</span>
-          <span>Mail AI Agent: Posteingang zugeordnet, Antwort entworfen <span style="color:#A9711A">→</span></span>
-        </a>
-        <div style="display:flex;align-items:center;gap:14px">
-          <div style="width:30px;height:1px;background:#E9A227"></div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Schlankes ERP mit KI-Fokus</div>
+        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Software für Schweizer Handwerksbetriebe</div>
+        <h1 style="margin:22px 0 0;font-family:'Bitter',serif;font-size:clamp(34px,5vw,64px);line-height:1.06;font-weight:600;letter-spacing:-0.026em;color:#12161D;max-width:17ch;text-wrap:balance">Die Software, die Ihnen die <span style="color:#B47614">Büroarbeit</span> abnimmt.</h1>
+        <p style="margin:26px 0 0;font-size:clamp(17px,4.6vw,20px);line-height:1.6;color:#4A5361;max-width:44ch;text-wrap:pretty">Ihr Team spricht den Rapport aufs Handy. Werkora macht daraus Stunden, Material und am Ende die QR-Rechnung — ohne Abtippen, ohne Excel.</p>
+        <ul class="wk-checks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Rapport per Sprache</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Arbeitszeit nach ArG</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Offerte bis QR-Rechnung</li>
+        </ul>
+        <div class="wk-stack" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:38px">
+          <a href="./kontakt.html" style="font-size:15px;font-weight:600;color:#1B2028;background:#E9A227;padding:15px 28px;border-radius:999px" style-hover="background:#F4BC55" style-active="transform:scale(0.97)">Gespräch vereinbaren</a>
+          <a href="#so-funktionierts" style="font-size:15px;font-weight:500;color:#1B2028;border:1px solid #D5D9DF;background:#FFFFFF;padding:15px 28px;border-radius:999px" style-hover="border-color:#1B2028">So funktioniert’s ↓</a>
         </div>
-        <h1 style="margin:28px 0 0;font-family:'Bitter',serif;font-size:clamp(31px,4.9vw,68px);line-height:1.06;font-weight:600;letter-spacing:-0.026em;color:#12161D;max-width:19ch;text-wrap:pretty">Voller Einsatz vor Ort.<br /><span style="color:#B47614">KI-gestütztes</span> Management im Hintergrund.</h1>
-        <p style="margin:32px 0 0;font-size:clamp(17px,4.6vw,20px);line-height:1.6;color:#5A6270;max-width:52ch;text-wrap:pretty">Werkora übernimmt die Büroarbeit zwischen Baustelle und Rechnung: Der Rapport wird gesprochen statt getippt, Stunden, Material und Preise laufen ohne Zweiterfassung bis in die QR-Rechnung. Das spart jeden Tag Zeit — und was niemand abtippt, kann auch niemand falsch abtippen.</p>
-        <p style="margin:16px 0 0;font-size:16px;line-height:1.6;color:#8A929E;max-width:52ch">Entstanden im Storen- und Sonnenschutzbau, gebaut für Schweizer Handwerksbetriebe.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:42px">
-          <a href="./kontakt.html" style="font-size:15px;font-weight:600;color:#1B2028;background:#E9A227;padding:15px 28px;border-radius:999px" style-hover="background:#F4BC55" style-active="transform:scale(0.97)">Kontakt aufnehmen</a>
-          <a href="./funktionen.html" style="font-size:15px;font-weight:500;color:#1B2028;border:1px solid #D5D9DF;padding:15px 28px;border-radius:999px" style-hover="border-color:#1B2028">Funktionen ansehen</a>
+        <p style="margin:26px 0 0;font-size:14px;line-height:1.6;color:#8A929E">Entstanden im Storen- und Sonnenschutzbau · seit 2026 im Einsatz · KI-Verarbeitung nur in der EU</p>
+      </div>
+      <div style="animation:wkUp 900ms 120ms cubic-bezier(0.16,1,0.3,1) both">
+        <div class="wk-phone">
+          <div style="background:#FFFFFF;border-radius:24px;overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #EEF1F5">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:#12161D;line-height:1.2">Rapporte</div>
+                  <div style="font-size:11px;color:#8A929E">Rapport Bot · KI-Assistent</div>
+                </div>
+              </div>
+              <img src="assets/werkora-mark.png" alt="" style="width:22px;height:22px;display:block" />
+            </div>
+
+            <div id="wk-rapport-thread" style="background:#F4F6FA;padding:14px 12px;display:flex;flex-direction:column;gap:10px">
+              <div style="max-width:88%;align-self:flex-start;background:#FFFFFF;border-radius:14px;border-top-left-radius:5px;padding:10px 13px;box-shadow:0 1px 2px rgba(16,20,28,0.06)">
+                <div style="font-size:13px;line-height:1.55;color:#2A323D">Hallo! Sag z.&nbsp;B. «Neuer Rapport» — oder sprich mir die Nachricht direkt auf.</div>
+                <div style="margin-top:4px;text-align:right;font-family:'DM Mono',monospace;font-size:10px;color:#A5ADB8">17:02</div>
+              </div>
+
+              <div style="max-width:88%;align-self:flex-end;background:#3D5A80;border-radius:14px;border-top-right-radius:5px;padding:10px 13px">
+                <div style="font-size:13px;line-height:1.55;color:#F2F6FB">„Heute Sanierung Altbau Adlikon. Ich 4&nbsp;h, Tobias 3&nbsp;h. 2 Eimer Weissfarbe verbraucht.“</div>
+                <div style="margin-top:6px;display:flex;align-items:center;gap:8px;justify-content:flex-end">
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#B9C6D8">Sprachnachricht · 0:12</span>
+                  <div style="display:flex;align-items:flex-end;gap:2px;height:12px">
+                    <div style="width:3px;height:5px;background:#E9A227;border-radius:2px"></div>
+                    <div style="width:3px;height:10px;background:#E9A227;border-radius:2px"></div>
+                    <div style="width:3px;height:8px;background:#E9A227;border-radius:2px"></div>
+                    <div style="width:3px;height:12px;background:#E9A227;border-radius:2px"></div>
+                    <div style="width:3px;height:6px;background:#E9A227;border-radius:2px"></div>
+                  </div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#B9C6D8">17:04</span>
+                </div>
+              </div>
+
+              <div style="max-width:88%;align-self:flex-start;background:#FFFFFF;border-radius:14px;border-top-left-radius:5px;padding:11px 13px;box-shadow:0 1px 2px rgba(16,20,28,0.06)">
+                <div style="font-size:13px;font-weight:600;color:#12161D">Zusammenfassung</div>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Projekt</span><span style="font-size:12.5px;color:#12161D;text-align:right">Sanierung Altbau Adlikon</span></div>
+                  <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Stunden</span><span style="font-family:'DM Mono',monospace;font-size:12.5px;color:#12161D">4:00 · 3:00</span></div>
+                  <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Material</span><span style="font-size:12.5px;color:#12161D">2 × Weissfarbe</span></div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                  <div style="flex:1;text-align:center;white-space:nowrap;background:#22c55e;color:#FFFFFF;font-size:12.5px;font-weight:600;padding:9px 6px;border-radius:10px">Ja, speichern</div>
+                  <div style="flex:1;text-align:center;white-space:nowrap;border:1px solid #D5D9DF;color:#3A4453;font-size:12.5px;font-weight:500;padding:9px 6px;border-radius:10px">Korrigieren</div>
+                </div>
+                <div style="margin-top:6px;text-align:right;font-family:'DM Mono',monospace;font-size:10px;color:#A5ADB8">17:04</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
+              <div style="width:34px;height:34px;flex:none;border:1px solid #E4E7EB;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="#5A6270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+              </div>
+              <div style="flex:1;border:1px solid #E4E7EB;border-radius:999px;padding:9px 14px;font-size:13px;color:#9AA2AE">Nachricht schreiben…</div>
+              <div style="width:34px;height:34px;flex:none;border:1px solid #E4E7EB;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="#5A6270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>
+              </div>
+            </div>
+          </div>
         </div>
+        <div style="max-width:372px;margin:14px auto 0;font-size:13px;line-height:1.6;color:#8A929E;text-align:center">Beispiel-Dialog mit Musterdaten. Gebucht wird erst nach «Ja, speichern».</div>
       </div>
     </div>
+  </section>
 
-    <div style="border-top:1px solid #E4E7EB">
-      <div class="wk-pad wk-stats" style="max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
-        <div style="padding:26px 28px 26px 0;border-right:1px solid #E4E7EB">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Produktiv im Einsatz</div>
-          <div style="margin-top:8px;font-size:17px;color:#1B2028">Pilotkunde seit 2026</div>
+  <section id="so-funktionierts" data-screen-label="So funktioniert's" style="border-bottom:1px solid #E4E7EB;scroll-margin-top:60px">
+    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
+      <div style="text-align:center;max-width:720px;margin:0 auto">
+        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">So funktioniert’s</div>
+        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;text-wrap:pretty;color:#12161D">Vom Rapport zur Rechnung in drei Schritten</h2>
+      </div>
+      <div class="wk-steps">
+        <div class="wk-step">
+          <div class="wk-step-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" /></svg></div>
+          <div class="wk-step-n">Schritt 1</div>
+          <div class="wk-step-t">Auf der Baustelle sprechen</div>
+          <p class="wk-step-s">Stunden, Material und Notizen per Sprachnachricht erfassen — auch ohne Empfang.</p>
         </div>
-        <div style="padding:26px 28px;border-right:1px solid #E4E7EB">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">KI-Verarbeitung</div>
-          <div style="margin-top:8px;font-size:17px;color:#1B2028">Ausschliesslich in der EU</div>
+        <div class="wk-step">
+          <div class="wk-step-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9Z" /><path d="M19 17v4M17 19h4" /></svg></div>
+          <div class="wk-step-n">Schritt 2</div>
+          <div class="wk-step-t">Werkora ordnet zu</div>
+          <p class="wk-step-s">Projekt, Mitarbeitende und Material werden erkannt und geprüft. Bei Unklarem fragt Werkora nach.</p>
         </div>
-        <div style="padding:26px 0 26px 28px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Freigabe</div>
-          <div style="margin-top:8px;font-size:17px;color:#1B2028">Kein automatisches Buchen</div>
+        <div class="wk-step">
+          <div class="wk-step-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2Z" /><path d="M8 8h8" /><path d="M8 13h6" /></svg></div>
+          <div class="wk-step-n">Schritt 3</div>
+          <div class="wk-step-t">Freigeben und abrechnen</div>
+          <p class="wk-step-s">Ein Klick bucht den Rapport. Stunden und Material fliessen direkt in die QR-Rechnung.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section data-screen-label="Gewinn" style="border-bottom:1px solid #E4E7EB">
-    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
-        <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Der Gewinn</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D;max-width:17ch;text-wrap:pretty">Zeit, die zurückkommt. Fehler, die gar nicht entstehen.</h2>
-        </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Die Zeit geht selten auf der Baustelle verloren, sondern danach: beim Abtippen, Suchen, Nachfragen und Korrigieren. Genau dort setzt Werkora an — jede Angabe wird einmal erfasst, geprüft und weiterverwendet.</p>
+  <section data-screen-label="Vorher / Nachher" style="background:#F6F7F9;border-bottom:1px solid #E4E7EB">
+    <div class="wk-pad wk-tight" style="max-width:1080px;margin:0 auto;padding:104px 40px">
+      <div style="text-align:center;max-width:720px;margin:0 auto">
+        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Der Unterschied</div>
+        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;text-wrap:pretty;color:#12161D">Was sich im Alltag ändert</h2>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin-top:60px">
-        <div style="background:#FEFAF2;border:1px solid #EFDCB8;border-radius:20px;padding:30px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <div style="width:44px;height:44px;flex:none;border-radius:50%;background:#FDF3DF;color:#A9711A;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></svg></div>
-            <div>
-              <div style="font-size:19px;font-weight:600;color:#12161D">Zeitersparnis</div>
-              <div style="margin-top:2px;font-size:14px;color:#8A5B12">Erfassen statt nacherfassen</div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;margin-top:20px">
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Der Rapport entsteht dort, wo gearbeitet wird — statt abends auf Papier und am nächsten Morgen ein zweites Mal im Büro.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Stunden, Material und Preise wandern ohne Export in Offerte und Rechnung.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Lieferanten-Preislisten werden ausgelesen, statt Position für Position nachgeführt.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Nachfassmails, Wochenauswertung und Erinnerungen sind fertig, wenn Sie an den Schreibtisch kommen.</div>
-          </div>
-        </div>
-        <div style="background:#F4FAF6;border:1px solid #CDE9D6;border-radius:20px;padding:30px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <div style="width:44px;height:44px;flex:none;border-radius:50%;background:#E4F6EA;color:#15803D;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 4.5 5.4v5.9c0 4.4 3.1 7.6 7.5 9.1 4.4-1.5 7.5-4.7 7.5-9.1V5.4Z" /><path d="m9.2 12 2 2 3.6-3.8" /></svg></div>
-            <div>
-              <div style="font-size:19px;font-weight:600;color:#12161D">Fehlerreduktion</div>
-              <div style="margin-top:2px;font-size:14px;color:#166534">Was niemand abtippt, kann nicht falsch sein</div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;margin-top:20px">
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Jede Angabe wird gegen die Stammdaten geprüft: Unklares führt zur Rückfrage, nicht zum falschen Eintrag.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Ein Datenbestand statt Excel-Kopien — Offerte, Rapport und Rechnung können nicht auseinanderlaufen.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Verkaufspreise folgen dem Einkaufspreis über die hinterlegte Regel; veraltete Preislisten fallen weg.</div>
-            <div style="border-top:1px solid rgba(18,22,29,0.09);padding:15px 0;font-size:15.5px;line-height:1.6;color:#3A4453">Vergessene Stempelzeiten, überfällige Offerten und Rechnungen meldet Werkora von selbst.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wk-cmp" style="margin-top:20px">
+      <div class="wk-cmp" style="margin-top:52px">
         <div class="wk-cmp-head">
           <div class="wk-cmp-h">Arbeitsschritt</div>
-          <div class="wk-cmp-h">Heute im Betrieb</div>
+          <div class="wk-cmp-h">Heute</div>
           <div class="wk-cmp-h">Mit Werkora</div>
         </div>
         <div class="wk-cmp-row">
           <div class="wk-cmp-t">Rapport vom Tag</div>
-          <div class="wk-cmp-a">Notiz auf dem Zettel, am Abend oder am Freitag im Büro abgetippt.</div>
-          <div class="wk-cmp-b">Auf der Baustelle gesprochen, gegen die Stammdaten geprüft, mit einem Klick gebucht.</div>
+          <div class="wk-cmp-a">Auf dem Zettel notiert, am Abend im Büro abgetippt.</div>
+          <div class="wk-cmp-b">Auf der Baustelle gesprochen, mit einem Klick gebucht.</div>
         </div>
         <div class="wk-cmp-row">
           <div class="wk-cmp-t">Arbeitszeit</div>
           <div class="wk-cmp-a">Stundenzettel, am Monatsende aus dem Gedächtnis ergänzt.</div>
-          <div class="wk-cmp-b">Gestempelt per App — wer es vergisst, wird am Morgen erinnert.</div>
+          <div class="wk-cmp-b">Per App gestempelt — wer es vergisst, wird erinnert.</div>
         </div>
         <div class="wk-cmp-row">
           <div class="wk-cmp-t">Einkaufspreise</div>
-          <div class="wk-cmp-a">Neue Lieferantenliste, Position für Position von Hand nachgeführt.</div>
-          <div class="wk-cmp-b">Die KI liest das PDF, die hinterlegte Aufschlagsregel führt die Verkaufspreise nach.</div>
+          <div class="wk-cmp-a">Neue Lieferantenliste von Hand nachgeführt.</div>
+          <div class="wk-cmp-b">Die KI liest das PDF, Verkaufspreise ziehen automatisch nach.</div>
         </div>
         <div class="wk-cmp-row">
-          <div class="wk-cmp-t">Offerte → Rechnung</div>
-          <div class="wk-cmp-a">Positionen, Stunden und Material ein zweites Mal erfassen, Excel dazwischen.</div>
-          <div class="wk-cmp-b">Die Rechnung entsteht aus Projekt und Rapporten; akzeptierte Preise bleiben gebunden.</div>
-        </div>
-        <div class="wk-cmp-row">
-          <div class="wk-cmp-t">Posteingang</div>
-          <div class="wk-cmp-a">Mails lesen, weiterleiten, Auftragsbestätigungen von Hand mit der Bestellung vergleichen.</div>
-          <div class="wk-cmp-b">Der Mail AI Agent ordnet zu, liest die Anhänge und entwirft die Antwort — Sie geben frei.</div>
-        </div>
-        <div class="wk-cmp-row">
-          <div class="wk-cmp-t">Nachfassen</div>
-          <div class="wk-cmp-a">Wenn jemand daran denkt — und die Liste findet.</div>
-          <div class="wk-cmp-b">Täglich vorbereitet und formuliert, Ihre Freigabe genügt.</div>
-        </div>
-        <div class="wk-cmp-row">
-          <div class="wk-cmp-t">Auswertung</div>
-          <div class="wk-cmp-a">Zahlen zusammensuchen, sobald einmal Zeit dafür ist.</div>
-          <div class="wk-cmp-b">Montags um 08:00 liegt die ausgewertete Woche in Werkora bereit, Rückfragen beantwortet der Assistent.</div>
+          <div class="wk-cmp-t">Rechnung</div>
+          <div class="wk-cmp-a">Stunden und Material ein zweites Mal erfassen.</div>
+          <div class="wk-cmp-b">Entsteht direkt aus Offerte und Rapporten.</div>
         </div>
       </div>
-
-      <p style="margin:26px 0 0;font-size:16px;line-height:1.65;color:#5A6270;max-width:62ch">Wie viel das in Ihrem Betrieb ausmacht, hängt von Ihren Abläufen ab. Im Gespräch gehen wir Ihre heutigen Handgriffe durch und rechnen es an Ihren Zahlen nach. <a href="./kontakt.html" style="font-weight:600;color:#A9711A">Termin vereinbaren →</a></p>
+      <p style="margin:26px auto 0;font-size:16px;line-height:1.65;color:#5A6270;text-align:center;max-width:60ch">Wie viel Zeit das in Ihrem Betrieb spart, rechnen wir im Gespräch an Ihren Zahlen nach. <a href="./kontakt.html" style="font-weight:600;color:#A9711A">Termin vereinbaren →</a></p>
     </div>
   </section>
 
-  <section data-screen-label="Vier Punkte" style="background:#F6F7F9;border-bottom:1px solid #E4E7EB">
+  <section id="ki" data-screen-label="KI im Hintergrund" style="background:#12161D">
     <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
+      <div style="max-width:760px">
+        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#E9A227">KI im Hintergrund</div>
+        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;text-wrap:pretty;color:#FFFFFF">Werkora bereitet vor. Sie geben frei.</h2>
+        <p style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:52ch">Posteingang, Auswertungen und Fragen zur App erledigt Werkora im Hintergrund. Gebucht oder verschickt wird nichts ohne Ihren Klick.</p>
+      </div>
+      <div class="wk-tabs" role="tablist" aria-label="KI-Funktionen">
+        <button type="button" id="tab-mail" class="wk-tab wk-tab-on" role="tab" aria-selected="true" aria-controls="mail-agent" data-wk-tab="mail-agent">Posteingang<span class="wk-tab-neu">Neu</span></button>
+        <button type="button" id="tab-kpi" class="wk-tab" role="tab" aria-selected="false" aria-controls="kennzahlen-assistent" data-wk-tab="kennzahlen-assistent">Wochenanalyse</button>
+        <button type="button" id="tab-hilfe" class="wk-tab" role="tab" aria-selected="false" aria-controls="hilfe-assistent" data-wk-tab="hilfe-assistent">Hilfe in der App</button>
+      </div>
+      <div id="mail-agent" class="wk-panel wk-tab-on" role="tabpanel" aria-labelledby="tab-mail" style="scroll-margin-top:100px">
         <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Der Unterschied</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,3.6vw,46px);line-height:1.12;font-weight:600;letter-spacing:-0.02em;color:#12161D;text-wrap:pretty">Grosse ERP-Systeme können alles — und werden dafür schwerfällig.</h2>
+          <h3 style="margin:0;font-family:'Bitter',serif;font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF;max-width:20ch;text-wrap:pretty">Mails zugeordnet, Antwort entworfen.</h3>
+          <p style="margin:20px 0 0;font-size:17px;line-height:1.65;color:#A8B0BC;max-width:46ch">Der Mail AI Agent liest das Postfach des Betriebs mit, erkennt das Anliegen und ordnet jede Mail dem richtigen Kunden und Projekt zu.</p>
+          <ul class="wk-pts">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Offertanfrage, Reklamation oder Terminwunsch erkannt — Entwurf, Aufgabe oder Termin angelegt</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Auftragsbestätigungen der Lieferanten mit der Bestellung abgeglichen</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Antwort im Ton Ihres Betriebs — raus geht sie erst nach Ihrer Freigabe</span></li>
+          </ul>
         </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Werkora kann weniger und automatisiert genau das, was täglich Zeit frisst und Fehler produziert. Vier Entscheide, die den Unterschied machen.</p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;margin-top:60px">
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:20px;padding:28px" style-hover="border-color:#C9CED6">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="width:42px;height:42px;border-radius:50%;background:#FDF3DF;color:#A9711A;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg></div>
-            <span style="font-family:'DM Mono',monospace;font-size:12px;color:#C9CED6">01</span>
-          </div>
-          <div style="margin-top:20px;font-size:18px;font-weight:600;color:#12161D">Auf Ihren Betrieb gebaut</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Nur die Module, die täglich bedient werden — mit Abläufen und einer Oberfläche, die wir für Sie einrichten.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:20px;padding:28px" style-hover="border-color:#C9CED6">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="width:42px;height:42px;border-radius:50%;background:#E7F0F6;color:#2C6E9B;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg></div>
-            <span style="font-family:'DM Mono',monospace;font-size:12px;color:#C9CED6">02</span>
-          </div>
-          <div style="margin-top:20px;font-size:18px;font-weight:600;color:#12161D">Die KI liest die Lieferantendokumente</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Preislisten und Konfigurator-PDFs werden automatisch ausgewertet.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:20px;padding:28px" style-hover="border-color:#C9CED6">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="width:42px;height:42px;border-radius:50%;background:#E4F6EA;color:#15803D;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" /></svg></div>
-            <span style="font-family:'DM Mono',monospace;font-size:12px;color:#C9CED6">03</span>
-          </div>
-          <div style="margin-top:20px;font-size:18px;font-weight:600;color:#12161D">Erfassen im Dialog, direkt auf der Baustelle</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Zeit, Rapport und Material per Chat oder Sprache — offlinefähig.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:20px;padding:28px" style-hover="border-color:#C9CED6">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="width:42px;height:42px;border-radius:50%;background:#F0EAFB;color:#6D3FD1;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2Z" /><path d="M8 8h8" /><path d="M8 13h6" /></svg></div>
-            <span style="font-family:'DM Mono',monospace;font-size:12px;color:#C9CED6">04</span>
-          </div>
-          <div style="margin-top:20px;font-size:18px;font-weight:600;color:#12161D">Vom Rapport zur QR-Rechnung</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Ein Datenbestand, keine Doppelerfassung, kein Excel dazwischen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Ablauf" style="border-bottom:1px solid #E4E7EB">
-    <div class="wk-pad wk-tight wk-gap" style="max-width:1280px;margin:0 auto;padding:104px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:start">
-      <div>
-      <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">KI im Einsatz</div>
-      <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D;max-width:18ch">Der Rapport, den niemand tippt</h2>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1px;background:#E4E7EB;border:1px solid #E4E7EB;border-radius:20px;overflow:hidden;margin-top:44px">
-        <div style="background:#FFFFFF;padding:32px 28px">
-          <div style="font-family:'Bitter',serif;font-size:38px;line-height:1;font-weight:600;color:#DCE0E6">01</div>
-          <div style="margin-top:18px;font-size:17px;font-weight:600;color:#12161D">Sprechen statt tippen</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Sprachnachricht direkt von der Baustelle, auch ohne Verbindung.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:32px 28px">
-          <div style="font-family:'Bitter',serif;font-size:38px;line-height:1;font-weight:600;color:#DCE0E6">02</div>
-          <div style="margin-top:18px;font-size:17px;font-weight:600;color:#12161D">Transkribieren und verstehen</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Aus Ton wird Text, aus Text werden Projekt, Stunden und Material.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:32px 28px">
-          <div style="font-family:'Bitter',serif;font-size:38px;line-height:1;font-weight:600;color:#DCE0E6">03</div>
-          <div style="margin-top:18px;font-size:17px;font-weight:600;color:#12161D">Gegen die Stammdaten prüfen</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Unklare Angaben führen zu Rückfragen, nicht zu einem falschen Eintrag.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:32px 28px">
-          <div style="font-family:'Bitter',serif;font-size:38px;line-height:1;font-weight:600;color:#E9A227">04</div>
-          <div style="margin-top:18px;font-size:17px;font-weight:600;color:#12161D">Bestätigen, dann buchen</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Erst der Klick des Mitarbeiters erzeugt Rapport, Material- und Lagerbuchung.</p>
-        </div>
-      </div>
-      </div>
-      <div class="wk-sticky" style="position:sticky;top:110px">
-        <div style="max-width:380px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:22px;box-shadow:0 24px 60px rgba(16,20,28,0.14);overflow:hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #EEF1F5">
-            <div style="display:flex;align-items:center;gap:10px">
-              <div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div>
-              <div>
-                <div style="font-size:14px;font-weight:600;color:#12161D;line-height:1.2">Rapporte</div>
-                <div style="font-size:11px;color:#8A929E">Rapport Bot · KI-Assistent</div>
-              </div>
-            </div>
-            <img src="assets/werkora-mark.png" alt="" style="width:22px;height:22px;display:block" />
-          </div>
-
-          <div id="wk-rapport-thread" style="background:#F4F6FA;padding:14px 12px;display:flex;flex-direction:column;gap:10px">
-            <div style="max-width:88%;align-self:flex-start;background:#FFFFFF;border-radius:14px;border-top-left-radius:5px;padding:10px 13px;box-shadow:0 1px 2px rgba(16,20,28,0.06)">
-              <div style="font-size:13px;line-height:1.55;color:#2A323D">Hallo! Sag z.&nbsp;B. «Neuer Rapport» — oder sprich mir die Nachricht direkt auf.</div>
-              <div style="margin-top:4px;text-align:right;font-family:'DM Mono',monospace;font-size:10px;color:#A5ADB8">17:02</div>
-            </div>
-
-            <div style="max-width:88%;align-self:flex-end;background:#3D5A80;border-radius:14px;border-top-right-radius:5px;padding:10px 13px">
-              <div style="font-size:13px;line-height:1.55;color:#F2F6FB">„Heute Sanierung Altbau Adlikon. Ich 4&nbsp;h, Tobias 3&nbsp;h. 2 Eimer Weissfarbe verbraucht.“</div>
-              <div style="margin-top:6px;display:flex;align-items:center;gap:8px;justify-content:flex-end">
-                <span style="font-family:'DM Mono',monospace;font-size:10px;color:#B9C6D8">Sprachnachricht · 0:12</span>
-                <div style="display:flex;align-items:flex-end;gap:2px;height:12px">
-                  <div style="width:3px;height:5px;background:#E9A227;border-radius:2px"></div>
-                  <div style="width:3px;height:10px;background:#E9A227;border-radius:2px"></div>
-                  <div style="width:3px;height:8px;background:#E9A227;border-radius:2px"></div>
-                  <div style="width:3px;height:12px;background:#E9A227;border-radius:2px"></div>
-                  <div style="width:3px;height:6px;background:#E9A227;border-radius:2px"></div>
-                </div>
-                <span style="font-family:'DM Mono',monospace;font-size:10px;color:#B9C6D8">17:04</span>
-              </div>
-            </div>
-
-            <div style="max-width:88%;align-self:flex-start;background:#FFFFFF;border-radius:14px;border-top-left-radius:5px;padding:11px 13px;box-shadow:0 1px 2px rgba(16,20,28,0.06)">
-              <div style="font-size:13px;font-weight:600;color:#12161D">Zusammenfassung</div>
-              <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
-                <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Projekt</span><span style="font-size:12.5px;color:#12161D;text-align:right">Sanierung Altbau Adlikon</span></div>
-                <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Stunden</span><span style="font-family:'DM Mono',monospace;font-size:12.5px;color:#12161D">4:00 · 3:00</span></div>
-                <div style="display:flex;justify-content:space-between;gap:14px"><span style="font-size:12.5px;color:#8A929E">Material</span><span style="font-size:12.5px;color:#12161D">2 × Weissfarbe</span></div>
-              </div>
-              <div style="display:flex;gap:8px;margin-top:12px">
-                <div style="flex:1;text-align:center;white-space:nowrap;background:#22c55e;color:#FFFFFF;font-size:12.5px;font-weight:600;padding:9px 6px;border-radius:10px">Ja, speichern</div>
-                <div style="flex:1;text-align:center;white-space:nowrap;border:1px solid #D5D9DF;color:#3A4453;font-size:12.5px;font-weight:500;padding:9px 6px;border-radius:10px">Korrigieren</div>
-              </div>
-              <div style="margin-top:6px;text-align:right;font-family:'DM Mono',monospace;font-size:10px;color:#A5ADB8">17:04</div>
-            </div>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
-            <div style="width:34px;height:34px;flex:none;border:1px solid #E4E7EB;border-radius:50%;display:flex;align-items:center;justify-content:center">
-              <svg viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="#5A6270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
-            </div>
-            <div style="flex:1;border:1px solid #E4E7EB;border-radius:999px;padding:9px 14px;font-size:13px;color:#9AA2AE">Nachricht schreiben…</div>
-            <div style="width:34px;height:34px;flex:none;border:1px solid #E4E7EB;border-radius:50%;display:flex;align-items:center;justify-content:center">
-              <svg viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="#5A6270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>
-            </div>
-          </div>
-        </div>
-        <div style="max-width:380px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Nachbildung des Rapport-Dialogs. Ohne Bestätigung entsteht kein Eintrag.</div>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Von selbst" style="background:#12161D">
-    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
         <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#E9A227">Von selbst</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#FFFFFF;max-width:16ch;text-wrap:pretty">Werkora wartet nicht, bis Sie fragen</h2>
-        </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:46ch">Es erinnert Ihre Monteure ans Einstempeln, ordnet den Posteingang, analysiert jede Woche Ihre Zahlen und bereitet Nachfass-Mails vor — Sie geben nur noch frei.</p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;margin-top:60px">
-        <div style="background:#1B222C;border:1px solid #2A323D;border-radius:20px;padding:28px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E9A227">Jeden Morgen</div>
-          <div style="margin-top:16px;font-size:18px;font-weight:600;color:#FFFFFF">Einstempel-Erinnerung</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#A8B0BC">Wer nicht eingestempelt ist, bekommt eine Nachricht aufs Handy — bevor am Monatsende Stunden fehlen.</p>
-        </div>
-        <div style="background:#1B222C;border:1px solid #2A323D;border-radius:20px;padding:28px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E9A227">Montags 08:00</div>
-          <div style="margin-top:16px;font-size:18px;font-weight:600;color:#FFFFFF">Wochenanalyse per Push</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#A8B0BC">Die KI wertet die Woche aus, eine Push-Nachricht holt die Geschäftsleitung in die Analyse. <a href="#kennzahlen-assistent" style="color:#F4BC55">Rückfragen gehen im Chat →</a></p>
-        </div>
-        <div style="background:#1B222C;border:1px solid #2A323D;border-radius:20px;padding:28px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E9A227">Täglich</div>
-          <div style="margin-top:16px;font-size:18px;font-weight:600;color:#FFFFFF">Nachfass-Vorschläge</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#A8B0BC">Fällige Nachfass- und Wartungsmails sind vorbereitet und formuliert — versendet wird erst nach Freigabe.</p>
-        </div>
-        <div style="background:#1B222C;border:1px solid #2A323D;border-radius:20px;padding:28px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E9A227">Laufend</div>
-          <div style="margin-top:16px;font-size:18px;font-weight:600;color:#FFFFFF">Fristen im Blick</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#A8B0BC">Überfällige Offerten, Rechnungen und Projekte werden gemeldet, bevor sie zum Problem werden.</p>
-        </div>
-      </div>
-
-      <div style="margin-top:40px;border-left:3px solid #E9A227;padding:6px 0 6px 22px">
-        <div style="font-size:17px;line-height:1.6;color:#FFFFFF;max-width:60ch">Selbständig heisst nicht unkontrolliert: <span style="color:#A8B0BC">Werkora bucht und verschickt nichts ohne Ihre Freigabe.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="Eingebaute Hilfe" style="border-bottom:1px solid #E4E7EB">
-    <div class="wk-pad wk-tight wk-gap" style="max-width:1280px;margin:0 auto;padding:104px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:start">
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Eingebaute Hilfe</div>
-        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D;max-width:16ch;text-wrap:pretty">Das Handbuch, das antwortet</h2>
-        <p style="margin:26px 0 0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Die Hilfe ist in Werkora eingebaut: Mitarbeitende stellen ihre Frage in eigenen Worten und erhalten die Antwort aus dem Handbuch — direkt in der App, im Moment der Frage.</p>
-        <div style="display:flex;flex-direction:column;margin-top:40px">
-          <div style="border-top:1px solid #E4E7EB;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#12161D">Antworten aus dem Handbuch</span><span style="font-size:16px;color:#5A6270"> — der Assistent stützt sich ausschliesslich auf die dokumentierte Bedienung. Was nicht im Handbuch steht, behauptet er nicht.</span></div>
-          <div style="border-top:1px solid #E4E7EB;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#12161D">Für jede Rolle</span><span style="font-size:16px;color:#5A6270"> — vom Stempeln bis zur Offerten-Freigabe: Jede Frage zur Bedienung ist erlaubt, in normalen Worten statt Fachbegriffen.</span></div>
-          <div style="border-top:1px solid #E4E7EB;border-bottom:1px solid #E4E7EB;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#12161D">Weniger Schulungsaufwand</span><span style="font-size:16px;color:#5A6270"> — neue Mitarbeitende finden sich schneller zurecht, Rückfragen im Büro nehmen ab.</span></div>
-        </div>
-      </div>
-      <div class="wk-sticky" style="position:sticky;top:110px">
-        <div id="wk-hilfe" style="max-width:380px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:22px;box-shadow:0 24px 60px rgba(16,20,28,0.14);overflow:hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EEF1F5">
-            <div style="font-size:16px;font-weight:600;color:#12161D">Hilfe</div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A929E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </div>
-          <div id="wk-hilfe-thread" style="height:400px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden">
-            <div id="wk-hilfe-intro" style="text-align:center;margin:30px 12px 0">
-              <div style="font-size:16.5px;line-height:1.5;color:#3A4453">Stell mir eine Frage zur Bedienung der App.</div>
-              <div style="margin-top:7px;font-size:13.5px;color:#8A929E">Ich antworte auf Basis des Handbuchs.</div>
+          <div id="wk-mail" style="position:relative;max-width:400px;margin:0 auto;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,0.45);overflow:hidden">
+            <div id="wk-mail-push" aria-hidden="true" style="position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;background:#FFFFFF;border:1px solid #E4E7EB;box-shadow:0 12px 30px rgba(16,20,28,0.18);opacity:0;transform:translateY(-130%);transition:transform 520ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease">
+              <div style="flex:none;width:34px;height:34px;border-radius:9px;background:#12161D;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></div>
+              <div style="min-width:0;flex:1">
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#12161D">Werkora<span style="font-weight:400;color:#8A929E;font-family:'DM Mono',monospace;font-size:11px">07:49</span></div>
+                <div style="font-size:12.5px;line-height:1.4;color:#3A4453">Reklamation von Muster Immobilien AG zugeordnet. Antwortentwurf wartet auf Freigabe.</div>
+              </div>
             </div>
-            <div id="wk-hilfe-chips" style="margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-              <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie erstelle ich eine neue Offerte?</div>
-              <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wo sehe ich meine Ferientage?</div>
-              <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie funktioniert die Zeitkorrektur?</div>
-              <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie melde ich eine Abwesenheit?</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #EEF1F5">
+              <div style="font-size:16px;font-weight:600;color:#12161D">Posteingang<span style="margin-left:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:400;color:#3A4453;border:1px solid #E4E7EB;border-radius:8px;padding:3px 8px">3 neu</span></div>
+              <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8A929E;white-space:nowrap">KI · Mistral</div>
             </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
-            <div style="flex:1;border:1px solid #E4E7EB;border-radius:12px;padding:10px 14px;font-size:13px;color:#9AA2AE">Frage zur App stellen…</div>
-            <div style="flex:none;background:#9DB2C6;color:#FFFFFF;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600">Senden</div>
-          </div>
-        </div>
-        <div style="max-width:380px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Nachbildung des Hilfe-Assistenten in der App. Die Antworten stützen sich auf das Werkora-Handbuch.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="mail-agent" data-screen-label="Mail AI Agent" style="background:#12161D">
-    <div class="wk-pad wk-tight wk-gap" style="max-width:1280px;margin:0 auto;padding:104px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:start">
-      <div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#E9A227">Mail AI Agent</div>
-          <span style="font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#12161D;background:#E9A227;border-radius:999px;padding:4px 10px">Neu</span>
-        </div>
-        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#FFFFFF;max-width:16ch;text-wrap:pretty">Die Mails sind zugeordnet. Die Antwort wartet auf Ihre Freigabe.</h2>
-        <p style="margin:26px 0 0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:46ch">Was im Postfach des Betriebs ankommt, liest der Mail AI Agent mit: Er erkennt das Anliegen, ordnet die Mail dem richtigen Kunden und Projekt zu und bereitet den nächsten Schritt vor. Sie entscheiden, was davon rausgeht.</p>
-        <div style="display:flex;flex-direction:column;margin-top:40px">
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Zugeordnet statt gesucht</span><span style="font-size:16px;color:#A8B0BC"> — jede eingehende Mail landet bei Kunde, Projekt oder Offerte. Niemand muss weiterleiten oder im Postfach suchen.</span></div>
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Anliegen erkannt</span><span style="font-size:16px;color:#A8B0BC"> — Offertanfrage, Terminwunsch oder Reklamation: Der Agent erkennt, worum es geht, und legt den passenden Entwurf an — Offerte, Aufgabe oder Termin.</span></div>
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Anhänge ausgelesen</span><span style="font-size:16px;color:#A8B0BC"> — Auftragsbestätigungen, Rechnungen und Lieferscheine der Lieferanten werden gelesen und mit der Bestellung abgeglichen.</span></div>
-          <div style="border-top:1px solid #2A323D;border-bottom:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Versand nur nach Freigabe</span><span style="font-size:16px;color:#A8B0BC"> — die Antwort ist im Ton Ihres Betriebs formuliert, raus geht sie erst nach Ihrem Klick. Verarbeitet wird über Mistral in Frankreich.</span></div>
-        </div>
-      </div>
-      <div class="wk-sticky" style="position:sticky;top:110px">
-        <div id="wk-mail" style="position:relative;max-width:400px;margin:0 auto;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,0.45);overflow:hidden">
-          <div id="wk-mail-push" aria-hidden="true" style="position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;background:#FFFFFF;border:1px solid #E4E7EB;box-shadow:0 12px 30px rgba(16,20,28,0.18);opacity:0;transform:translateY(-130%);transition:transform 520ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease">
-            <div style="flex:none;width:34px;height:34px;border-radius:9px;background:#12161D;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></div>
-            <div style="min-width:0;flex:1">
-              <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#12161D">Werkora<span style="font-weight:400;color:#8A929E;font-family:'DM Mono',monospace;font-size:11px">07:49</span></div>
-              <div style="font-size:12.5px;line-height:1.4;color:#3A4453">Reklamation von Muster Immobilien AG zugeordnet. Antwortentwurf wartet auf Freigabe.</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #EEF1F5">
-            <div style="font-size:16px;font-weight:600;color:#12161D">Posteingang<span style="margin-left:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:400;color:#3A4453;border:1px solid #E4E7EB;border-radius:8px;padding:3px 8px">3 neu</span></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8A929E;white-space:nowrap">KI · Mistral</div>
-          </div>
-          <div id="wk-mail-thread" style="height:500px;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden">
-            <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
-              <div style="display:flex;align-items:center;gap:10px">
-                <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#FDF3DF;color:#A9711A;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">FB</div>
-                <div style="min-width:0;flex:1">
-                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Familie Brunner</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:12</span></div>
-                  <div style="font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Anfrage Lamellenstoren für den Wintergarten</div>
+            <div id="wk-mail-thread" style="height:500px;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden">
+              <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#FDF3DF;color:#A9711A;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">FB</div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Familie Brunner</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:12</span></div>
+                    <div style="font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Anfrage Lamellenstoren für den Wintergarten</div>
+                  </div>
+                </div>
+                <div class="wk-mail-ki" data-lesen="liest Mail…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
+                  <span style="font-size:11.5px;font-weight:600;color:#8A5B12;background:#FDF3DF;border-radius:8px;padding:2px 8px">Offertanfrage</span>
+                  <span style="font-size:11.5px;color:#5A6270">Neukunde · Offert-Entwurf angelegt</span>
                 </div>
               </div>
-              <div class="wk-mail-ki" data-lesen="liest Mail…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
-                <span style="font-size:11.5px;font-weight:600;color:#8A5B12;background:#FDF3DF;border-radius:8px;padding:2px 8px">Offertanfrage</span>
-                <span style="font-size:11.5px;color:#5A6270">Neukunde · Offert-Entwurf angelegt</span>
-              </div>
-            </div>
-            <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
-              <div style="display:flex;align-items:center;gap:10px">
-                <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#E7F0F6;color:#2C6E9B;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">MS</div>
-                <div style="min-width:0;flex:1">
-                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Muster Sonnenschutz AG</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:31</span></div>
-                  <div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="min-width:0;font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Auftragsbestätigung AB-88412</span><span style="flex:none;display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:10.5px;color:#5A6270;background:#F1F3F6;border-radius:6px;padding:2px 7px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" /></svg>PDF</span></div>
+              <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#E7F0F6;color:#2C6E9B;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">MS</div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Muster Sonnenschutz AG</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:31</span></div>
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="min-width:0;font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Auftragsbestätigung AB-88412</span><span style="flex:none;display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:10.5px;color:#5A6270;background:#F1F3F6;border-radius:6px;padding:2px 7px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" /></svg>PDF</span></div>
+                  </div>
+                </div>
+                <div class="wk-mail-ki" data-lesen="liest Anhang AB-88412.pdf…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
+                  <span style="font-size:11.5px;font-weight:600;color:#2C6E9B;background:#E7F0F6;border-radius:8px;padding:2px 8px">Auftragsbestätigung</span>
+                  <span style="font-size:11.5px;color:#5A6270">Bestellung abgeglichen <span style="color:#15803D;font-weight:600">✓</span></span>
                 </div>
               </div>
-              <div class="wk-mail-ki" data-lesen="liest Anhang AB-88412.pdf…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
-                <span style="font-size:11.5px;font-weight:600;color:#2C6E9B;background:#E7F0F6;border-radius:8px;padding:2px 8px">Auftragsbestätigung</span>
-                <span style="font-size:11.5px;color:#5A6270">Bestellung abgeglichen <span style="color:#15803D;font-weight:600">✓</span></span>
-              </div>
-            </div>
-            <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
-              <div style="display:flex;align-items:center;gap:10px">
-                <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#F0EAFB;color:#6D3FD1;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">MI</div>
-                <div style="min-width:0;flex:1">
-                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Muster Immobilien AG</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:48</span></div>
-                  <div style="font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Storen in Whg. 3.2 fährt nicht mehr hoch</div>
+              <div class="wk-mail-item" style="flex:none;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 12px">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="flex:none;width:30px;height:30px;border-radius:50%;background:#F0EAFB;color:#6D3FD1;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">MI</div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600;color:#12161D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Muster Immobilien AG</span><span style="flex:none;font-family:'DM Mono',monospace;font-size:10.5px;color:#A5ADB8">07:48</span></div>
+                    <div style="font-size:12.5px;color:#3A4453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Storen in Whg. 3.2 fährt nicht mehr hoch</div>
+                  </div>
+                </div>
+                <div class="wk-mail-ki" data-lesen="liest Mail…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
+                  <span style="font-size:11.5px;font-weight:600;color:#B42318;background:#FDECEC;border-radius:8px;padding:2px 8px">Reklamation</span>
+                  <span style="font-size:11.5px;color:#5A6270">Projekt Adlikon · Aufgabe angelegt</span>
                 </div>
               </div>
-              <div class="wk-mail-ki" data-lesen="liest Mail…" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed #E4E7EB">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>
-                <span style="font-size:11.5px;font-weight:600;color:#B42318;background:#FDECEC;border-radius:8px;padding:2px 8px">Reklamation</span>
-                <span style="font-size:11.5px;color:#5A6270">Projekt Adlikon · Aufgabe angelegt</span>
+              <div class="wk-mail-entwurf" style="flex:none;background:#F1F3F6;border-radius:14px;padding:12px 13px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#12161D"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>Antwortentwurf</div>
+                  <span style="min-width:0;font-size:11px;color:#8A929E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">an Muster Immobilien AG</span>
+                </div>
+                <div class="wk-mail-text" style="margin-top:7px;font-size:13px;line-height:1.55;color:#2A323D">
+                  <div>Guten Tag Frau Meier</div>
+                  <div style="margin-top:4px">Danke für Ihre Meldung. Wir haben die Störung am Storen in Wohnung 3.2 aufgenommen und melden uns bis morgen Mittag mit einem Termin für die Reparatur.</div>
+                </div>
+                <div class="wk-mail-knoepfe" style="display:flex;gap:8px;margin-top:11px">
+                  <div class="wk-mail-senden" style="flex:1;text-align:center;white-space:nowrap;background:#22c55e;color:#FFFFFF;font-size:12.5px;font-weight:600;padding:9px 6px;border-radius:10px">Freigeben &amp; senden</div>
+                  <div style="flex:1;text-align:center;white-space:nowrap;background:#FFFFFF;border:1px solid #D5D9DF;color:#3A4453;font-size:12.5px;font-weight:500;padding:9px 6px;border-radius:10px">Bearbeiten</div>
+                </div>
               </div>
             </div>
-            <div class="wk-mail-entwurf" style="flex:none;background:#F1F3F6;border-radius:14px;padding:12px 13px">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#12161D"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E9A227" aria-hidden="true" style="flex:none"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg>Antwortentwurf</div>
-                <span style="min-width:0;font-size:11px;color:#8A929E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">an Muster Immobilien AG</span>
-              </div>
-              <div class="wk-mail-text" style="margin-top:7px;font-size:13px;line-height:1.55;color:#2A323D">
-                <div>Guten Tag Frau Meier</div>
-                <div style="margin-top:4px">Danke für Ihre Meldung. Wir haben die Störung am Storen in Wohnung 3.2 aufgenommen und melden uns bis morgen Mittag mit einem Termin für die Reparatur.</div>
-              </div>
-              <div class="wk-mail-knoepfe" style="display:flex;gap:8px;margin-top:11px">
-                <div class="wk-mail-senden" style="flex:1;text-align:center;white-space:nowrap;background:#22c55e;color:#FFFFFF;font-size:12.5px;font-weight:600;padding:9px 6px;border-radius:10px">Freigeben &amp; senden</div>
-                <div style="flex:1;text-align:center;white-space:nowrap;background:#FFFFFF;border:1px solid #D5D9DF;color:#3A4453;font-size:12.5px;font-weight:500;padding:9px 6px;border-radius:10px">Bearbeiten</div>
-              </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:13px 16px;border-top:1px solid #EEF1F5;font-size:12px;color:#8A929E">
+              <span style="display:flex;align-items:center;gap:7px;white-space:nowrap"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#22c55e"></span>Microsoft 365</span>
+              <span style="white-space:nowrap">Versand nur nach Freigabe</span>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:13px 16px;border-top:1px solid #EEF1F5;font-size:12px;color:#8A929E">
-            <span style="display:flex;align-items:center;gap:7px;white-space:nowrap"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#22c55e"></span>Microsoft 365</span>
-            <span style="white-space:nowrap">Versand nur nach Freigabe</span>
-          </div>
+          <div style="max-width:400px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Beispiel mit Musterdaten. Im Produkt arbeitet der Agent im Microsoft-365-Postfach Ihres Betriebs.</div>
         </div>
-        <div style="max-width:400px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Nachbildung des Mail AI Agents mit Beispieldaten. Im Produkt arbeitet er im Microsoft-365-Postfach Ihres Betriebs.</div>
+      </div>
+      <div id="kennzahlen-assistent" class="wk-panel" role="tabpanel" aria-labelledby="tab-kpi" style="scroll-margin-top:100px">
+        <div>
+          <h3 style="margin:0;font-family:'Bitter',serif;font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF;max-width:20ch;text-wrap:pretty">Montags liegt die Woche ausgewertet bereit.</h3>
+          <p style="margin:20px 0 0;font-size:17px;line-height:1.65;color:#A8B0BC;max-width:46ch">Um 08:00 fasst eine Push-Nachricht Umsatz, Marge und offene Rechnungen zusammen. Wer wissen will, warum die Marge gesunken ist, fragt einfach nach.</p>
+          <ul class="wk-pts">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Jede Zahl stammt aus Offerten, Rapporten und Rechnungen — gerechnet wird im System</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Ein Klick führt zur Auswertung mit der Tabelle dahinter</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Nur für die Geschäftsleitung sichtbar, keine Leistungskontrolle einzelner Mitarbeitender</span></li>
+          </ul>
+        </div>
+        <div>
+          <div id="wk-kpi" style="position:relative;max-width:400px;margin:0 auto;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,0.45);overflow:hidden">
+            <div id="wk-kpi-push" aria-hidden="true" style="position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;background:#FFFFFF;border:1px solid #E4E7EB;box-shadow:0 12px 30px rgba(16,20,28,0.18);opacity:0;transform:translateY(-130%);transition:transform 520ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease">
+              <div style="flex:none;width:34px;height:34px;border-radius:9px;background:#12161D;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg></div>
+              <div style="min-width:0;flex:1">
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#12161D">Werkora<span style="font-weight:400;color:#8A929E;font-family:'DM Mono',monospace;font-size:11px">Mo 08:00</span></div>
+                <div style="font-size:12.5px;line-height:1.4;color:#3A4453">Wochenanalyse KW 45: Pipeline +CHF 38’200, 5 Rechnungen überfällig.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #EEF1F5">
+              <div style="font-size:16px;font-weight:600;color:#12161D">Kennzahlen<span style="margin-left:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:400;color:#3A4453;border:1px solid #E4E7EB;border-radius:8px;padding:3px 8px">KW 45 ▾</span></div>
+              <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8A929E;white-space:nowrap">KI · Mistral</div>
+            </div>
+            <div id="wk-kpi-thread" style="height:470px;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden">
+              <div style="align-self:stretch;background:#F1F3F6;border-radius:14px;border-top-left-radius:5px;padding:12px 13px;font-size:13px;line-height:1.55;color:#2A323D">
+                <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Gesamtbild</div>
+                <div style="margin-top:3px">Umsatz im Oktober 8 % über Vorjahr, die Marge liegt aber tiefer als im September.</div>
+                <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D;margin-top:10px"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Seit letzter Woche</div>
+                <div style="margin-top:3px">4 Offerten angenommen, Pipeline +CHF 38’200. Überfällige Rechnungen von 3 auf 5 gestiegen.</div>
+                <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D;margin-top:10px"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Braucht Aufmerksamkeit</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>Fünf Rechnungen über 30 Tage offen</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Rechnungen →</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>Funktion Monteur unterdeckt</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Deckungsbeitrag →</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>12 Artikel unter Meldebestand</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Material →</span></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <div class="wk-kpi-chip" style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#3A4453">Warum ist die Marge im Oktober tiefer?</div>
+                <div class="wk-kpi-chip" style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#3A4453">Welche Rechnungen sind überfällig?</div>
+              </div>
+              <div style="max-width:88%;align-self:flex-end;background:#3D5A80;border-radius:14px;border-top-right-radius:5px;padding:10px 13px;font-size:13px;line-height:1.55;color:#F2F6FB">Warum ist die Marge im Oktober tiefer?</div>
+              <div style="align-self:stretch;background:#F1F3F6;border-radius:14px;border-top-left-radius:5px;padding:11px 13px;font-size:13px;line-height:1.55;color:#2A323D">
+                <div class="wk-kpi-text">Im Oktober wurden CHF 232’000 gestellt, mehr als im September. Der Deckungsbeitrag sank trotzdem auf CHF 63’000: Marge 27,2 % statt 32,0 %. Am stärksten drücken zwei Projekte mit hohem Materialanteil, Sanierung Altbau Adlikon (9 %) und Wintergarten Wülflingen (12 %).</div>
+                <div class="wk-kpi-chart" style="margin-top:10px;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 10px 6px">
+                  <div style="font-size:12px;font-weight:600;color:#12161D">Umsatz und Deckungsbeitrag je Monat</div>
+                  <div style="font-size:11px;color:#8A929E">gestellt, in CHF</div>
+                  <svg viewBox="0 0 300 140" width="100%" role="img" aria-label="Säulendiagramm: Umsatz und Deckungsbeitrag von Juni bis Oktober" style="display:block;height:auto;margin-top:6px">
+                    <line x1="34" x2="296" y1="122" y2="122" stroke="#EEF1F5" stroke-width="1" />
+                    <text x="28" y="125" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">0</text>
+                    <line x1="34" x2="296" y1="76.4" y2="76.4" stroke="#EEF1F5" stroke-width="1" />
+                    <text x="28" y="79.4" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">100k</text>
+                    <line x1="34" x2="296" y1="30.8" y2="30.8" stroke="#EEF1F5" stroke-width="1" />
+                    <text x="28" y="33.8" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">200k</text>
+                    <rect class="wk-kpi-bar" x="44" y="37.2" width="15" height="84.8" rx="2" fill="#9DB2C6" />
+                    <rect class="wk-kpi-bar" x="61" y="94.2" width="15" height="27.8" rx="2" fill="#E9A227" />
+                    <text x="60" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Jun</text>
+                    <rect class="wk-kpi-bar" x="96" y="29" width="15" height="93" rx="2" fill="#9DB2C6" />
+                    <rect class="wk-kpi-bar" x="113" y="91.9" width="15" height="30.1" rx="2" fill="#E9A227" />
+                    <text x="112" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Jul</text>
+                    <rect class="wk-kpi-bar" x="148" y="44" width="15" height="78" rx="2" fill="#9DB2C6" />
+                    <rect class="wk-kpi-bar" x="165" y="98.3" width="15" height="23.7" rx="2" fill="#E9A227" />
+                    <text x="164" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Aug</text>
+                    <rect class="wk-kpi-bar" x="200" y="22.1" width="15" height="99.9" rx="2" fill="#9DB2C6" />
+                    <rect class="wk-kpi-bar" x="217" y="90.1" width="15" height="31.9" rx="2" fill="#E9A227" />
+                    <text x="216" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Sep</text>
+                    <rect class="wk-kpi-bar" x="252" y="16.2" width="15" height="105.8" rx="2" fill="#9DB2C6" />
+                    <rect class="wk-kpi-bar" x="269" y="93.3" width="15" height="28.7" rx="2" fill="#E9A227" />
+                    <text x="268" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Okt</text>
+                  </svg>
+                  <div style="display:flex;gap:14px;font-size:11px;color:#5A6270;margin-top:2px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#9DB2C6;margin-right:5px"></span>Umsatz</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#E9A227;margin-right:5px"></span>Deckungsbeitrag</span></div>
+                </div>
+                <div class="wk-kpi-knoepfe" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px"><span style="font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Finanzen →</span><span style="font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Projekte →</span></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
+              <div style="flex:1;min-width:0;border:1px solid #E4E7EB;border-radius:12px;padding:10px 14px;font-size:13px;color:#9AA2AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Frage zu den Kennzahlen…</div>
+              <div style="flex:none;background:#9DB2C6;color:#FFFFFF;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600">Senden</div>
+            </div>
+          </div>
+          <div style="max-width:400px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Beispiel mit Musterdaten. Im Produkt stammen die Zahlen live aus Ihrem Betrieb.</div>
+        </div>
+      </div>
+      <div id="hilfe-assistent" class="wk-panel" role="tabpanel" aria-labelledby="tab-hilfe" style="scroll-margin-top:100px">
+        <div>
+          <h3 style="margin:0;font-family:'Bitter',serif;font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF;max-width:20ch;text-wrap:pretty">Das Handbuch, das antwortet.</h3>
+          <p style="margin:20px 0 0;font-size:17px;line-height:1.65;color:#A8B0BC;max-width:46ch">Mitarbeitende stellen ihre Frage in eigenen Worten und erhalten die Antwort aus dem Werkora-Handbuch — direkt in der App.</p>
+          <ul class="wk-pts">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Antworten nur aus der dokumentierten Bedienung — was nicht drinsteht, wird nicht behauptet</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Neue Mitarbeitende finden sich schneller zurecht</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Weniger Rückfragen im Büro</span></li>
+          </ul>
+        </div>
+        <div>
+          <div id="wk-hilfe" style="max-width:380px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:22px;box-shadow:0 24px 60px rgba(16,20,28,0.14);overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EEF1F5">
+              <div style="font-size:16px;font-weight:600;color:#12161D">Hilfe</div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A929E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </div>
+            <div id="wk-hilfe-thread" style="height:400px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden">
+              <div id="wk-hilfe-intro" style="text-align:center;margin:30px 12px 0">
+                <div style="font-size:16.5px;line-height:1.5;color:#3A4453">Stell mir eine Frage zur Bedienung der App.</div>
+                <div style="margin-top:7px;font-size:13.5px;color:#8A929E">Ich antworte auf Basis des Handbuchs.</div>
+              </div>
+              <div id="wk-hilfe-chips" style="margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+                <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie erstelle ich eine neue Offerte?</div>
+                <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wo sehe ich meine Ferientage?</div>
+                <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie funktioniert die Zeitkorrektur?</div>
+                <div class="wk-hilfe-chip" style="background:#F1F3F6;border:1px solid #E4E7EB;border-radius:999px;padding:10px 16px;font-size:13.5px;color:#3A4453">Wie melde ich eine Abwesenheit?</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
+              <div style="flex:1;border:1px solid #E4E7EB;border-radius:12px;padding:10px 14px;font-size:13px;color:#9AA2AE">Frage zur App stellen…</div>
+              <div style="flex:none;background:#9DB2C6;color:#FFFFFF;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600">Senden</div>
+            </div>
+          </div>
+          <div style="max-width:400px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Beispiel des Hilfe-Assistenten in der App.</div>
+        </div>
+      </div>
+      <div class="wk-auto">
+        <div><div class="wk-auto-k">Jeden Morgen</div><div class="wk-auto-t">Erinnerung ans Einstempeln — bevor am Monatsende Stunden fehlen.</div></div>
+        <div><div class="wk-auto-k">Täglich</div><div class="wk-auto-t">Nachfass- und Wartungsmails sind vorbereitet, Sie geben frei.</div></div>
+        <div><div class="wk-auto-k">Laufend</div><div class="wk-auto-t">Überfällige Offerten, Rechnungen und Projekte werden gemeldet.</div></div>
       </div>
     </div>
   </section>
 
   <section data-screen-label="Module" style="background:#F6F7F9;border-bottom:1px solid #E4E7EB">
     <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;align-items:end">
         <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Überblick</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D">Der Betrieb auf einen Blick</h2>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Alles in einem System</div>
+          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;text-wrap:pretty;color:#12161D;max-width:16ch">Ein Programm statt fünf</h2>
         </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Ein Einstieg statt fünf Programme. Das Dashboard zeigt nur, was heute eine Entscheidung braucht — gruppiert nach Verantwortung.</p>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Ein Datenbestand von der Offerte bis zur Rechnung. Ihr Betrieb sieht nur die Module, die er braucht — weitere lassen sich jederzeit zuschalten.</p>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:56px">
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:24px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Personal &amp; Zeit</div>
-          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px"><span style="font-family:'DM Mono',monospace;font-size:34px;font-weight:500;color:#12161D">7</span><span style="font-size:14px;color:#5A6270">offene Zeitkorrekturen</span></div>
-          <div style="margin-top:12px;font-size:14px;line-height:1.6;color:#8A929E">Eingestempelte Mitarbeiter und pendente Absenzen auf einen Blick.</div>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:24px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Finanzen &amp; Einkauf</div>
-          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px"><span style="font-family:'DM Mono',monospace;font-size:34px;font-weight:500;color:#B45309">3</span><span style="font-size:14px;color:#5A6270">überfällige Rechnungen</span></div>
-          <div style="margin-top:12px;font-size:14px;line-height:1.6;color:#8A929E">Bestellfreigaben, die auf meine Entscheidung warten.</div>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:24px">
-          <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Vertrieb &amp; Projekte</div>
-          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px"><span style="font-family:'DM Mono',monospace;font-size:34px;font-weight:500;color:#12161D">12</span><span style="font-size:14px;color:#5A6270">Offerten in Bearbeitung</span></div>
-          <div style="margin-top:12px;font-size:14px;line-height:1.6;color:#8A929E">Erinnerungen und überfällige Projekte mit Zähler.</div>
-        </div>
+      <div class="wk-mods">
+        <a class="wk-mod" href="./funktionen.html#rapport">
+          <div class="wk-mod-ic" style="background:#FDF3DF;color:#A9711A"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" /></svg></div>
+          <div><div class="wk-mod-t">Rapport</div><div class="wk-mod-s">Per Sprache oder Chat, auch offline</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html#rapport">
+          <div class="wk-mod-ic" style="background:#E0F2F1;color:#0F766E"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></div>
+          <div><div class="wk-mod-t">Arbeitszeit & Absenzen</div><div class="wk-mod-s">Stempeln per App, ArG-konform</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html">
+          <div class="wk-mod-ic" style="background:#E7F0F6;color:#2C6E9B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></div>
+          <div><div class="wk-mod-t">Einsatzplanung</div><div class="wk-mod-s">Wer ist wann wo — ohne Excel</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html#offerte">
+          <div class="wk-mod-ic" style="background:#FDF3DF;color:#A9711A"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg></div>
+          <div><div class="wk-mod-t">Offerte & QR-Rechnung</div><div class="wk-mod-s">Varianten, Preisbindung, Skonto</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html#preisregeln">
+          <div class="wk-mod-ic" style="background:#FEF3E7;color:#B45309"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z" /><circle cx="7" cy="7" r="1.5" /></svg></div>
+          <div><div class="wk-mod-t">Einkauf & Preise</div><div class="wk-mod-s">Lieferanten-PDFs automatisch gelesen</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html">
+          <div class="wk-mod-ic" style="background:#E4F6EA;color:#15803D"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><rect x="7" y="11" width="3" height="6" /><rect x="13" y="7" width="3" height="10" /></svg></div>
+          <div><div class="wk-mod-t">Kennzahlen</div><div class="wk-mod-s">Pipeline, Marge, Wochenanalyse</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html">
+          <div class="wk-mod-ic" style="background:#F0EAFB;color:#6D3FD1"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></svg></div>
+          <div><div class="wk-mod-t">Nachbetreuung</div><div class="wk-mod-s">Nachfass- und Wartungsmails</div></div>
+        </a>
+        <a class="wk-mod" href="./funktionen.html#mail-agent">
+          <div class="wk-mod-ic" style="background:#F1F3F6;color:#1B2028"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></div>
+          <div><div class="wk-mod-t">Mail AI Agent</div><div class="wk-mod-s">Posteingang zugeordnet</div></div>
+        </a>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:18px">
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#FDF3DF;color:#A9711A;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Verkauf</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Von der Offerte zur bezahlten QR-Rechnung</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Varianten und optionale Positionen in der Offerte, Preisbindung bis zur Rechnung, Schweizer Zahlteil mit Skonto — ohne Medienbruch.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#E0F2F1;color:#0F766E;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Personal</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Arbeitszeit ArG-konform erfasst</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Stempeln per App, Absenzen und Korrekturen mit Freigabe — die gesetzliche Erfassungspflicht ist im Alltag miterledigt.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#E7F0F6;color:#2C6E9B;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Planung</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Wer ist wann wo — ohne Excel-Plan</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Monats-, Wochen- und Mitarbeitersicht auf denselben Datenbestand. Wochenplan als PDF, Projekte ohne Termin bleiben sichtbar.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#FDF3DF;color:#A9711A;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z" /><circle cx="7" cy="7" r="1.5" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Einkauf &amp; Marge</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Marge gekoppelt an effektive Einkaufspreise</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">VK = EK × (1 + Aufschlag), pro Lieferant und Kategorie. Neue Einkaufspreise wirken sofort.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#E4F6EA;color:#15803D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><rect x="7" y="11" width="3" height="6" /><rect x="13" y="7" width="3" height="10" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Steuerung</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Kennzahlen ohne Auswertungsaufwand</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Pipeline in Franken nach Status und Projektleiter. Montags um 08:00 liegt die KI-Wochenanalyse bereit, Rückfragen gehen im Chat.</p>
-        </div>
-        <div style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:18px;padding:26px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:38px;height:38px;border-radius:50%;background:#F0EAFB;color:#6D3FD1;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></svg></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A929E">Nachbetreuung</div>
-          </div>
-          <div style="margin-top:16px;font-size:17px;font-weight:600;color:#12161D">Aus dem Projekt wird Folgegeschäft</div>
-          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#5A6270">Nachfass- und Wartungsmails entstehen täglich und werden bis zur Antwort verfolgt — Freigabe vor Versand.</p>
-        </div>
-      </div>
-
-      <div style="margin-top:36px"><a href="./funktionen.html" style="font-size:15px;font-weight:600;color:#A9711A">Alle Funktionen im Detail →</a></div>
+      <div style="margin-top:32px"><a href="./funktionen.html" style="font-size:15px;font-weight:600;color:#A9711A">Alle Funktionen im Detail →</a></div>
     </div>
   </section>
 
-  <section id="kennzahlen-assistent" data-screen-label="Kennzahlen-Assistent" style="background:#12161D">
-    <div class="wk-pad wk-tight wk-gap" style="max-width:1280px;margin:0 auto;padding:104px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;align-items:start">
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#E9A227">Kennzahlen-Assistent</div>
-        <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#FFFFFF;max-width:16ch;text-wrap:pretty">Die Woche ist ausgewertet. Nachfragen können Sie im Chat.</h2>
-        <p style="margin:26px 0 0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:46ch">Montags um 08:00 wertet Werkora die Zahlen der Woche aus. Eine Push-Nachricht holt die Geschäftsleitung in die Analyse. Wer wissen will, warum die Marge gesunken ist, fragt einfach nach.</p>
-        <div style="display:flex;flex-direction:column;margin-top:40px">
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Zahlen aus dem System</span><span style="font-size:16px;color:#A8B0BC"> — jede Zahl stammt aus denselben Auswertungen wie der Kennzahlen-Screen. Die KI formuliert, gerechnet wird im System.</span></div>
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Mit Sprung zur Quelle</span><span style="font-size:16px;color:#A8B0BC"> — zu jeder Antwort öffnet ein Klick die Auswertung mit der Tabelle dahinter.</span></div>
-          <div style="border-top:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Keine Leistungskontrolle</span><span style="font-size:16px;color:#A8B0BC"> — der Assistent bewertet keine einzelnen Mitarbeitenden. Er liest nur und bucht nichts.</span></div>
-          <div style="border-top:1px solid #2A323D;border-bottom:1px solid #2A323D;padding:18px 0"><span style="font-size:16px;font-weight:500;color:#FFFFFF">Nur für die Geschäftsleitung</span><span style="font-size:16px;color:#A8B0BC"> — Analyse und Chat sehen ausschliesslich die Leitungsrollen. Verarbeitet wird über Mistral in Frankreich.</span></div>
-        </div>
-      </div>
-      <div class="wk-sticky" style="position:sticky;top:110px">
-        <div id="wk-kpi" style="position:relative;max-width:400px;margin:0 auto;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,0.45);overflow:hidden">
-          <div id="wk-kpi-push" aria-hidden="true" style="position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;background:#FFFFFF;border:1px solid #E4E7EB;box-shadow:0 12px 30px rgba(16,20,28,0.18);opacity:0;transform:translateY(-130%);transition:transform 520ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease">
-            <div style="flex:none;width:34px;height:34px;border-radius:9px;background:#12161D;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg></div>
-            <div style="min-width:0;flex:1">
-              <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#12161D">Werkora<span style="font-weight:400;color:#8A929E;font-family:'DM Mono',monospace;font-size:11px">Mo 08:00</span></div>
-              <div style="font-size:12.5px;line-height:1.4;color:#3A4453">Wochenanalyse KW 45: Pipeline +CHF 38’200, 5 Rechnungen überfällig.</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #EEF1F5">
-            <div style="font-size:16px;font-weight:600;color:#12161D">Kennzahlen<span style="margin-left:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:400;color:#3A4453;border:1px solid #E4E7EB;border-radius:8px;padding:3px 8px">KW 45 ▾</span></div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8A929E;white-space:nowrap">KI · Mistral</div>
-          </div>
-          <div id="wk-kpi-thread" style="height:470px;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden">
-            <div style="align-self:stretch;background:#F1F3F6;border-radius:14px;border-top-left-radius:5px;padding:12px 13px;font-size:13px;line-height:1.55;color:#2A323D">
-              <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Gesamtbild</div>
-              <div style="margin-top:3px">Umsatz im Oktober 8 % über Vorjahr, die Marge liegt aber tiefer als im September.</div>
-              <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D;margin-top:10px"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Seit letzter Woche</div>
-              <div style="margin-top:3px">4 Offerten angenommen, Pipeline +CHF 38’200. Überfällige Rechnungen von 3 auf 5 gestiegen.</div>
-              <div style="display:flex;align-items:center;gap:7px;font-weight:600;color:#12161D;margin-top:10px"><span style="width:7px;height:7px;border-radius:50%;background:#E9A227"></span>Braucht Aufmerksamkeit</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>Fünf Rechnungen über 30 Tage offen</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Rechnungen →</span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>Funktion Monteur unterdeckt</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Deckungsbeitrag →</span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px"><span>12 Artikel unter Meldebestand</span><span style="flex:none;font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Material →</span></div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <div class="wk-kpi-chip" style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#3A4453">Warum ist die Marge im Oktober tiefer?</div>
-              <div class="wk-kpi-chip" style="background:#FFFFFF;border:1px solid #E4E7EB;border-radius:999px;padding:7px 12px;font-size:12.5px;color:#3A4453">Welche Rechnungen sind überfällig?</div>
-            </div>
-            <div style="max-width:88%;align-self:flex-end;background:#3D5A80;border-radius:14px;border-top-right-radius:5px;padding:10px 13px;font-size:13px;line-height:1.55;color:#F2F6FB">Warum ist die Marge im Oktober tiefer?</div>
-            <div style="align-self:stretch;background:#F1F3F6;border-radius:14px;border-top-left-radius:5px;padding:11px 13px;font-size:13px;line-height:1.55;color:#2A323D">
-              <div class="wk-kpi-text">Im Oktober wurden CHF 232’000 gestellt, mehr als im September. Der Deckungsbeitrag sank trotzdem auf CHF 63’000: Marge 27,2 % statt 32,0 %. Am stärksten drücken zwei Projekte mit hohem Materialanteil, Sanierung Altbau Adlikon (9 %) und Wintergarten Wülflingen (12 %).</div>
-              <div class="wk-kpi-chart" style="margin-top:10px;background:#FFFFFF;border:1px solid #E4E7EB;border-radius:12px;padding:10px 10px 6px">
-                <div style="font-size:12px;font-weight:600;color:#12161D">Umsatz und Deckungsbeitrag je Monat</div>
-                <div style="font-size:11px;color:#8A929E">gestellt, in CHF</div>
-                <svg viewBox="0 0 300 140" width="100%" role="img" aria-label="Säulendiagramm: Umsatz und Deckungsbeitrag von Juni bis Oktober" style="display:block;height:auto;margin-top:6px">
-                  <line x1="34" x2="296" y1="122" y2="122" stroke="#EEF1F5" stroke-width="1" />
-                  <text x="28" y="125" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">0</text>
-                  <line x1="34" x2="296" y1="76.4" y2="76.4" stroke="#EEF1F5" stroke-width="1" />
-                  <text x="28" y="79.4" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">100k</text>
-                  <line x1="34" x2="296" y1="30.8" y2="30.8" stroke="#EEF1F5" stroke-width="1" />
-                  <text x="28" y="33.8" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">200k</text>
-                  <rect class="wk-kpi-bar" x="44" y="37.2" width="15" height="84.8" rx="2" fill="#9DB2C6" />
-                  <rect class="wk-kpi-bar" x="61" y="94.2" width="15" height="27.8" rx="2" fill="#E9A227" />
-                  <text x="60" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Jun</text>
-                  <rect class="wk-kpi-bar" x="96" y="29" width="15" height="93" rx="2" fill="#9DB2C6" />
-                  <rect class="wk-kpi-bar" x="113" y="91.9" width="15" height="30.1" rx="2" fill="#E9A227" />
-                  <text x="112" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Jul</text>
-                  <rect class="wk-kpi-bar" x="148" y="44" width="15" height="78" rx="2" fill="#9DB2C6" />
-                  <rect class="wk-kpi-bar" x="165" y="98.3" width="15" height="23.7" rx="2" fill="#E9A227" />
-                  <text x="164" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Aug</text>
-                  <rect class="wk-kpi-bar" x="200" y="22.1" width="15" height="99.9" rx="2" fill="#9DB2C6" />
-                  <rect class="wk-kpi-bar" x="217" y="90.1" width="15" height="31.9" rx="2" fill="#E9A227" />
-                  <text x="216" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Sep</text>
-                  <rect class="wk-kpi-bar" x="252" y="16.2" width="15" height="105.8" rx="2" fill="#9DB2C6" />
-                  <rect class="wk-kpi-bar" x="269" y="93.3" width="15" height="28.7" rx="2" fill="#E9A227" />
-                  <text x="268" y="136" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#8A929E">Okt</text>
-                </svg>
-                <div style="display:flex;gap:14px;font-size:11px;color:#5A6270;margin-top:2px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#9DB2C6;margin-right:5px"></span>Umsatz</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#E9A227;margin-right:5px"></span>Deckungsbeitrag</span></div>
-              </div>
-              <div class="wk-kpi-knoepfe" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px"><span style="font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Finanzen →</span><span style="font-size:11.5px;font-weight:600;color:#A9711A;background:#FDF3DF;border-radius:8px;padding:3px 8px">Projekte →</span></div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #EEF1F5">
-            <div style="flex:1;min-width:0;border:1px solid #E4E7EB;border-radius:12px;padding:10px 14px;font-size:13px;color:#9AA2AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Frage zu den Kennzahlen…</div>
-            <div style="flex:none;background:#9DB2C6;color:#FFFFFF;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600">Senden</div>
-          </div>
-        </div>
-        <div style="max-width:400px;margin:12px auto 0;font-size:13px;line-height:1.6;color:#8A929E">Nachbildung des Kennzahlen-Assistenten mit Beispieldaten. Im Produkt stammen die Zahlen live aus Offerten, Rapporten und Rechnungen.</div>
-      </div>
-    </div>
-  </section>
-
-  <section data-screen-label="KI mit Kontrolle" style="border-bottom:1px solid #E4E7EB">
-    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
+  <section data-screen-label="Vertrauen" style="border-bottom:1px solid #E4E7EB">
+    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:96px 40px">
+      <div class="wk-trust">
         <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Kontrolle</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D">KI mit Kontrolle</h2>
+          <div class="wk-trust-ic" style="background:#E7F0F6;color:#2C6E9B"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg></div>
+          <div class="wk-trust-t">KI nur in der EU</div>
+          <p class="wk-trust-s">Alle KI-Funktionen laufen über Mistral in Frankreich. Keine Verarbeitung bei US-Anbietern.</p>
         </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Automatisierung ist nur brauchbar, wenn der Betrieb die Hoheit behält.</p>
-      </div>
-
-      <div style="display:flex;flex-direction:column;margin-top:56px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Verarbeitung ausschliesslich in der EU</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Sämtliche KI-Funktionen laufen über Mistral in Frankreich. Keine Verarbeitung bei US-Anbietern, kein Umweg über Drittdienste.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Kein Schreibzugriff ohne Bestätigung</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Die KI erkennt und schlägt vor — buchen tut sie nie. Rapporte, Material, Nachfassmails und Antworten auf Kundenmails entstehen erst nach Freigabe durch einen Menschen.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Passendes Modell je Aufgabe</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Grosse Modelle nur dort, wo sie nötig sind; Abgleich und Validierung laufen über kleine. Das begrenzt Kosten und die verarbeitete Datenmenge.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;border-bottom:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Begrenzt und protokolliert</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Tageslimits pro Mandant und Funktion, Kosten- und Token-Protokoll, gefilterte Eingaben gegen Manipulation der Assistenten.</p>
-        </div>
-      </div>
-
-      <div style="margin-top:32px"><a href="./ki-und-datenschutz.html" style="font-size:15px;font-weight:600;color:#A9711A">Wie die KI eingesetzt wird →</a></div>
-    </div>
-  </section>
-
-  <section data-screen-label="Anpassbar" style="background:#F6F7F9;border-bottom:1px solid #E4E7EB">
-    <div class="wk-pad wk-tight" style="max-width:1280px;margin:0 auto;padding:104px 40px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:end">
         <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#A9711A">Anpassbar</div>
-          <h2 style="margin:20px 0 0;font-family:'Bitter',serif;font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.025em;color:#12161D;max-width:16ch;text-wrap:pretty">Werkora arbeitet wie Ihr Betrieb</h2>
+          <div class="wk-trust-ic" style="background:#E4F6EA;color:#15803D"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 4.5 5.4v5.9c0 4.4 3.1 7.6 7.5 9.1 4.4-1.5 7.5-4.7 7.5-9.1V5.4Z" /><path d="m9.2 12 2 2 3.6-3.8" /></svg></div>
+          <div class="wk-trust-t">Nichts ohne Ihre Freigabe</div>
+          <p class="wk-trust-s">Die KI schlägt vor, ein Mensch bestätigt. Gebucht und verschickt wird erst nach Ihrem Klick.</p>
         </div>
-        <p style="margin:0;font-size:18px;line-height:1.65;color:#5A6270;max-width:46ch">Wie Sie abrechnen, welche Erinnerungen Ihr Team erhält, welche Module Sie nutzen: Das bauen wir bei der Einführung auf Ihre Arbeitsweise — die Abläufe ebenso wie den Auftritt.</p>
-      </div>
-
-      <div style="display:flex;flex-direction:column;margin-top:56px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Module schaltbar</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Ihr Betrieb sieht nur die Bereiche, mit denen er arbeitet. Zuschalten geht später jederzeit.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Abrechnung nach Ihren Regeln</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Neumontage pauschal oder nach Stunden, Mindestrechnung, optionale Positionen — Ihre Regeln werden für Ihren Mandanten hinterlegt.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid #E4E7EB;border-bottom:1px solid #E4E7EB;padding:28px 0">
-          <div style="font-family:'Bitter',serif;font-size:22px;font-weight:600;color:#12161D">Ihr Auftritt, Ihre Preise</div>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#5A6270">Die Oberfläche übernimmt Ihr Logo und Ihre Farben; Offerten und Rechnungen tragen Ihr Branding. Preisregeln gelten pro Lieferant und Kategorie.</p>
+        <div>
+          <div class="wk-trust-ic" style="background:#FDF3DF;color:#A9711A"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg></div>
+          <div class="wk-trust-t">Auf Ihren Betrieb eingerichtet</div>
+          <p class="wk-trust-s">Abläufe, Abrechnungsregeln, Logo und Farben richten wir bei der Einführung für Sie ein.</p>
         </div>
       </div>
-
-      <div style="margin-top:32px;font-size:15px;color:#5A6270;max-width:60ch">Genau das ist der Inhalt der Einführung: Werkora wird auf Ihre Arbeitsweise gebaut — danach läuft der Alltag darin.</div>
+      <div style="margin-top:40px"><a href="./ki-und-datenschutz.html" style="font-size:15px;font-weight:600;color:#A9711A">Wie Werkora die KI einsetzt →</a></div>
     </div>
   </section>
 
@@ -839,9 +668,9 @@
         <div style="font-family:'Bitter',serif;font-size:40px;line-height:1;font-weight:600;letter-spacing:-0.01em;color:#FFFFFF">Werkora</div>
         </div>
         <h2 style="margin:0;font-family:'Bitter',serif;font-size:clamp(30px,3.6vw,46px);line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF;max-width:18ch;text-wrap:pretty">Passt Werkora zu Ihrem Betrieb?</h2>
-        <p style="margin:18px 0 0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:50ch">Wir zeigen Ihnen das System an Ihren eigenen Abläufen, gehen durch, welche Handgriffe dabei wegfallen — und sagen ehrlich, wo es heute noch nicht passt. Einmalige Einführung, danach im Abo — Preis auf Anfrage.</p>
+        <p style="margin:18px 0 0;font-size:18px;line-height:1.65;color:#A8B0BC;max-width:50ch">Wir zeigen Ihnen Werkora an Ihren eigenen Abläufen — und sagen ehrlich, wo es heute noch nicht passt. Einmalige Einführung, danach im Abo.</p>
       </div>
-      <a href="./kontakt.html" style="font-size:15px;font-weight:600;color:#12161D;background:#E9A227;padding:17px 32px;border-radius:999px" style-hover="background:#F4BC55" style-active="transform:scale(0.97)">Kontakt aufnehmen</a>
+      <a href="./kontakt.html" style="font-size:15px;font-weight:600;color:#12161D;background:#E9A227;padding:17px 32px;border-radius:999px" style-hover="background:#F4BC55" style-active="transform:scale(0.97)">Gespräch vereinbaren</a>
     </div>
   </section>
 
