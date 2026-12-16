@@ -59,3 +59,11 @@ ist nicht aufgeführt: Der Mailzugriff läuft über das Konto des Kunden.
 7. `sitemap.xml` (`lastmod`) nachführen, committen und veröffentlichen.
 
 Kunden mit laufendem Vertrag über Änderungen informieren (für die AVV siehe Ziff. 15.2 AVV).
+
+## AVV 01/2027
+
+Anhang 3 ergänzt um Anthropic PBC (KI-Dienst Claude als Werkzeug für Betrieb und Support:
+Support-Meldungen und Fehlerprotokolle, kein Zugriff auf Projekt-, Kunden- oder Zeitdaten). Wie
+12/2026 aus der Word-Vorlage der AVV (Stand 18.09.2026) mit LibreOffice erzeugt. Der Text ist bis auf
+die neue Tabellenzeile identisch mit 12/2026 (Hauptteil unverändert, wie vom Anwalt geprüft); durch die
+zusätzliche Zeile hat das PDF 13 statt 12 Seiten.
