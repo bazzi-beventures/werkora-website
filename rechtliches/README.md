@@ -67,3 +67,11 @@ Support-Meldungen und Fehlerprotokolle, kein Zugriff auf Projekt-, Kunden- oder 
 12/2026 aus der Word-Vorlage der AVV (Stand 18.09.2026) mit LibreOffice erzeugt. Der Text ist bis auf
 die neue Tabellenzeile identisch mit 12/2026 (Hauptteil unverändert, wie vom Anwalt geprüft); durch die
 zusätzliche Zeile hat das PDF 13 statt 12 Seiten.
+
+## AVV 02/2027
+
+Bereinigte Fassung von 01/2027: Das «ENTWURF»-Wasserzeichen der Word-Vorlage ist entfernt (es stand
+in den Fassungen 11/2026 bis 01/2027 schwach auf den Seiten des Hauptteils). Die Fusszeile nennt jetzt
+Version und Monat. Ziff. 13 Abs. 2 nennt neben dem Data Privacy Framework auch die EU-Standardvertragsklauseln
+mit Schweizer Anpassungen (vgl. Anhang 3); Anhang 3 nennt bei Railway, Backblaze und GitHub die
+Transfergrundlage. Sonst ist der Text identisch mit 01/2027.
