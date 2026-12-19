@@ -470,8 +470,7 @@ def versionsverzeichnis(kind, fassungen):
     return (
         '<section class="lx-versions" id="versionen">'
         '<h2>Versionen</h2>'
-        f'<p>Jede veröffentlichte Fassung der {DOKUMENTE[kind]["kurz"]} bleibt hier unverändert als PDF abrufbar. '
-        'Die Prüfsumme (SHA-256) zeigt, dass eine Datei seit ihrer Veröffentlichung nicht verändert wurde.</p>'
+        f'<p>Jede veröffentlichte Fassung der {DOKUMENTE[kind]["kurz"]} bleibt hier unverändert als PDF abrufbar.</p>'
         '<table class="lx-table"><thead><tr><th>Version</th><th>Veröffentlicht</th><th>Status</th><th>Dokument</th></tr></thead>'
         f'<tbody>{"".join(zeilen)}</tbody></table>'
         '</section>'
